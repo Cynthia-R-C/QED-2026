@@ -6,11 +6,17 @@ To run the simulation on your device, you will need to install the latest versio
 
 ## Key Files
 `beidouzhen.py` - the primary formation simulation code
+
 `visual.py` - the code for visualizing the simulation in browswer
+
 `run_sims.py` - runs 200 simulations per formation mode to analyze formation results
+
 `results.csv` - results from `run_sims.py`
 
+
 ## Math Analysis
-`saddle_point.py` - used in mathematical analysis of formation, identifies formation saddle point in an adaptive scenario\n
-`cap_test.py` - used in mathematical analysis of formation\n
-`saddle_table.json` - table from `saddle_point.py`\n
+`saddle_point.py` - used in mathematical analysis of formation, identifies formation saddle point in an adaptive scenario
+
+`cap_test.py` - used in mathematical analysis of formation
+
+`saddle_table.json` - table from `saddle_point.py`
