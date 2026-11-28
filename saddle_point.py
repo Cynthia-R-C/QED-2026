@@ -5,7 +5,7 @@ import beidouzhen as bz
 
 # ======= SETTINGS ======= #
 
-N_RUNS = 500  # fights per cell
+N_RUNS = 200  # fights per cell
 T_VALUES = (10, 20, 30, 40, 60)  # enemy's dodge threshold (rows)
 K_VALUES = range(1, 8)  # most members the formation commits per turn (columns), 7 = unchanged formation
 OUT_FILE = 'saddle_table.json'  # win rate per (T, K)
