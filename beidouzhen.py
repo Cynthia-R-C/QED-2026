@@ -50,6 +50,7 @@ QZ_ATT_RANGE = 6
 QZ_MAX_DEF = 15
 # QZ_HIT = 0.05  # chance a single member's strike connects (a chain of n connects with 1 - (1 - QZ_HIT)^n)
 QZ_HIT = 0.05  # chance a single member's strike connects
+CAP = 7  # max members committed to attacks per turn (7 = no cap, saddle_point.py lowers it)
 QZ_CHAIN_HIT = 0.8  # chance a chain attack (2+ members) connects - the combined force is much harder to slip without moving, but not certain (蛤蟆功 counter, breaking the weakest link)
 
 # Enemy
@@ -958,9 +959,12 @@ class GridModel(mesa.Model):
         hitters = [m for m in free if m not in acted and m.can_hit(enemy)]
         hitters.sort(key=lambda m: m.get_id() not in responders)  # False sorts before True, so responders first
 
+        budget = CAP  # most members allowed to commit to attacks this turn
         for m in hitters:
             if not enemy.is_alive():  # an instant strike (windup 0) can kill it mid-turn
                 return
+            if budget <= 0:  # cap used up, nobody else attacks this turn
+                break
             if m in acted:  # already lending power to an earlier attacker's chain
                 continue
 
@@ -968,6 +972,8 @@ class GridModel(mesa.Model):
             pool = [x for x in free if x not in acted]  # everyone free who could link to me
             pool = [x for x in pool if x is m or x.get_id() not in split]  # exclude splitters
             chain = m.chain(pool)
+            chain = m.chain(pool)[:budget]  # DFS discovery order, so any prefix stays connected
+            budget -= len(chain)
 
             m.attack(enemy, chain[1:])  # self is always first in chain list
             acted.update(chain)  # one attack per chain
